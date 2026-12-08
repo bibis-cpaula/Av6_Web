@@ -1,0 +1,48 @@
+### 1. Cadastrar Usuário (Solicitante)
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Carlos Mendes",
+  "email": "carlos@empresa.com",
+  "setor": "Financeiro"
+}
+
+### 2. Cadastrar Técnico
+POST http://localhost:8080/tecnicos
+Content-Type: application/json
+
+{
+  "nome": "Mariana Souza",
+  "email": "mariana.ti@empresa.com",
+  "especialidade": "Redes e Infraestrutura",
+  "ativo": true
+}
+
+### 3. Abrir Chamado (Status inicial: ABERTO)
+POST http://localhost:8080/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Sem acesso à internet",
+  "descricao": "O computador da mesa 4 não conecta na rede interna.",
+  "prioridade": "ALTA",
+  "usuarioId": 1
+}
+
+### 4. Listar Chamados com Filtros (por status, prioridade, tecnicoId ou usuarioId)
+GET http://localhost:8080/chamados?status=ABERTO
+
+### 5. Atribuir Técnico e Iniciar Atendimento (Muda status para EM_ATENDIMENTO)
+PUT http://localhost:8080/chamados/1/atribuir?tecnicoId=1
+
+### 6. Concluir Chamado (Muda status para CONCLUIDO, registra solução e data de conclusão)
+PUT http://localhost:8080/chamados/1/concluir
+Content-Type: application/json
+
+{
+  "solucao": "Cabo de rede substituído e IP renovado."
+}
+
+### 7. Tentar alterar chamado já concluído (Deve retornar erro 400 de regra de negócio)
+PUT http://localhost:8080/chamados/1/atribuir?tecnicoId=1
